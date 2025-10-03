@@ -5,9 +5,12 @@ const Cart = () => {
   const { cart, setCart } = useContext(CartContext);
   return (
     <div className="text-center">
-      <h1 className="my-16 text-2xl font-bold"> Cart</h1>
+      <h1 className="my-16 text-3xl font-bold"> Cart</h1>
       {cart.map((plant) => (
-        <p key={plant.id}> {plant.name} </p>
+        <p className="text-2xl font-semibold" key={plant.id}>
+          {" "}
+          {plant.name}{" "}
+        </p>
       ))}
     </div>
   );

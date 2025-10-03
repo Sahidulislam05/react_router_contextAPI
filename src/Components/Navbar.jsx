@@ -1,13 +1,12 @@
 import React, { use } from "react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import ThemeToggle from "./ThemeToggle";
 import { ShoppingCart } from "lucide-react";
 import { CartContext } from "../Provider/CartContext";
 
-
 const Navbar = () => {
-  const {cart, setCart} = use(CartContext);
-  
+  const { cart, setCart } = use(CartContext);
+
   return (
     <div className="bg-base-100 shadow-sm">
       <div className="navbar container mx-auto  ">
@@ -34,7 +33,7 @@ const Navbar = () => {
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
               <li>
-                <Link to="/home">Home </Link>
+                <NavLink to="/home">Home </NavLink>
               </li>
               <li>
                 <Link to="/contact"> Contact </Link>
@@ -54,22 +53,31 @@ const Navbar = () => {
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
+            {/* <li>
+           <NavLink
+              className={({ isActive }) =>
+                `text-xl font-semibold p-2 rounded-xl ${isActive ? "bg-pink-500" : ""}`}
+              to="/home"> Home</NavLink>
+          </li>   */}
+
             <li>
-              <Link className="text-xl font-semibold" to="/home">
+              <NavLink className="text-xl font-semibold" to="/home">
+                {" "}
                 Home{" "}
-              </Link>
+              </NavLink>
             </li>
+
             <li>
-              <Link className="text-xl font-semibold" to="/contact">
+              <NavLink className="text-xl font-semibold" to="/contact">
                 {" "}
                 Contact{" "}
-              </Link>
+              </NavLink>
             </li>
             <li>
-              <Link className="text-xl font-semibold" to="/about">
+              <NavLink className="text-xl font-semibold" to="/about">
                 {" "}
                 About{" "}
-              </Link>
+              </NavLink>
             </li>
             <li>
               <Link className="text-xl font-semibold relative" to="/cart">
